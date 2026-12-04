@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Diagrama de classes - Chat LLM (Proxy)</title>
+<style>
+  body { font-family: sans-serif; margin: 24px; background: #fff; }
+</style>
+</head>
+<body>
+<h2>Chat com LLM: diagrama de classes (Proxy)</h2>
+<pre class="mermaid">
+classDiagram
+    class Cliente {
+        +main(args String[]) void
+    }
+
+    class LLM {
+        &lt;&lt;interface&gt;&gt;
+        +responder(mensagem String) String
+    }
+
+    class LLMReal {
+        -modelo String
+        +LLMReal(modelo String)
+        +responder(mensagem String) String
+        -montarJson(mensagem String) String
+        -enviarAoServico(json String) String
+        -extrairResposta(json String) String
+    }
+
+    class LLMProxy {
+        -llmReal LLMReal
+        -restricoesExtras List
+        +LLMProxy(llmReal LLMReal)
+        +responder(mensagem String) String
+        +adicionarRestricao(termo String) void
+        -respostaPermitida(resposta String) boolean
+        -violaEtica(resposta String) boolean
+        -comparaConcorrentes(resposta String) boolean
+        -expoeDadosSensiveis(resposta String) boolean
+        -violaRestricaoExtra(resposta String) boolean
+        -respostaAdaptada() String
+    }
+
+    Cliente --> LLM : usa
+    LLM <|.. LLMReal
+    LLM <|.. LLMProxy
+    LLMProxy o--> LLMReal : llmReal
+</pre>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true });
+</script>
+</body>
+</html>
