@@ -61,3 +61,7 @@ classDiagram
 | [social_network_template](social_network_template) | `SocialNetwork` | `post()` | `login()`, `sendData()`, `logout()` | `Facebook`, `Twitter` |
 
 > O exercício [processamento_transacao_factory](../Factory_Method/processamento_transacao_factory), na pasta **Factory Method**, também usa um template method: `Transacao.processar()` (validação → autenticação → pagamento → recibo).
+
+## Referência
+
+[Template Method, Refactoring Guru](https://refactoring.guru/pt-br/design-patterns/template-method)

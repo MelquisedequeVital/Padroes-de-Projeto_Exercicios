@@ -71,3 +71,7 @@ classDiagram
 O `refactoring_example_locadora` é um exercício de refatoração (GRASP). Além da fábrica, ele:
 - troca o `switch` do preço por polimorfismo nas classes de `Classificacao`, numa ideia parecida com o [Strategy](../Strategy);
 - separa a geração do extrato em `GeradorExtrato`, com as versões `Extrato` (texto) e `ExtratoHTML`.
+
+## Referência
+
+[Comparação entre fábricas (inclui a Simple Factory), Refactoring Guru](https://refactoring.guru/pt-br/design-patterns/factory-comparison)

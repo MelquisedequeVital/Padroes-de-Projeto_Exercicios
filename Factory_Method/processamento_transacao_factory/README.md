@@ -1,4 +1,6 @@
+# Processamento de transações (Factory Method)
 
+**Padrões:** Factory Method (criacional) + Template Method (comportamental)
 
 Exercício do padrão **Factory Method**, junto com o **Template Method**, simulando o processamento de uma transação de pagamento.
 
@@ -18,6 +20,70 @@ Pagamento realizado com <Boleto|Pix|Cartao de Credito>
 Recibo Enviado
 ```
 
+## Diagrama de classes
+
+```mermaid
+classDiagram
+    class App {
+        +main(args : String[]) void$
+    }
+    class Transacao {
+        <<abstract>>
+        +processar() void
+        +validacao() void
+        +autenticacao() void
+        +pagamento() void
+        +recibo() void
+        +criarFormaPagamento() Pagamento*
+    }
+    class TransacaoBoleto {
+        +criarFormaPagamento() Pagamento
+    }
+    class TransacaoPix {
+        +criarFormaPagamento() Pagamento
+    }
+    class TransacaoCredito {
+        +criarFormaPagamento() Pagamento
+    }
+    class Pagamento {
+        <<interface>>
+        +pagar() void
+    }
+    class Boleto {
+        +pagar() void
+    }
+    class Pix {
+        +pagar() void
+    }
+    class CartaoDeCredito {
+        +pagar() void
+    }
+
+    App ..> TransacaoBoleto : cria
+    App ..> TransacaoPix : cria
+    App ..> TransacaoCredito : cria
+    Transacao <|-- TransacaoBoleto
+    Transacao <|-- TransacaoPix
+    Transacao <|-- TransacaoCredito
+    Transacao ..> Pagamento : usa
+    Pagamento <|.. Boleto
+    Pagamento <|.. Pix
+    Pagamento <|.. CartaoDeCredito
+    TransacaoBoleto ..> Boleto : cria
+    TransacaoPix ..> Pix : cria
+    TransacaoCredito ..> CartaoDeCredito : cria
+```
+
+## Participantes
+
+| Papel | Classe |
+|---|---|
+| Creator | `Transacao` (`criarFormaPagamento()` é o factory method; `processar()` é o template method) |
+| ConcreteCreator | `TransacaoBoleto`, `TransacaoPix`, `TransacaoCredito` |
+| Product | `Pagamento` |
+| ConcreteProduct | `Boleto`, `Pix`, `CartaoDeCredito` |
+| Client | `App` |
+
 ## A implementação está correta?
 
 **Sim, está.** A implementação do Factory Method está correta:
@@ -33,3 +99,5 @@ Não executei o programa, mas o código é simples e não tem erro de compilaç�
 2. **É só uma simulação:** não há valor nem dados da transação, e a validação e a autenticação sempre passam. Para um exercício didático isso basta.
 3. **Acento no console:** "Transação" pode aparecer com caracteres estranhos no terminal do Windows, dependendo do encoding. É só cosmético.
 4. **`throws Exception` no `main`** não é necessário, porque nada lança exceção verificada.
+
+Explicação geral dos padrões: [Factory Method](../README.md) e [Template Method](../../Template_Method/README.md).

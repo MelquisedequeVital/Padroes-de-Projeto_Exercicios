@@ -80,3 +80,7 @@ Os dois diagramas são parecidos. A diferença está na intenção:
 | [quiosque_inscricao_incompleto](quiosque_inscricao_incompleto) | `Quiosque` | `EmEspera` (exercício incompleto) |
 | [semaforo](semaforo) | `Semaforo` | `Verde`, `Amarelo`, `Vermelho` |
 | [turing_machine](turing_machine) | `Maquina` | `A`, `B`, `Halt` |
+
+## Referência
+
+[State, Refactoring Guru](https://refactoring.guru/pt-br/design-patterns/state)

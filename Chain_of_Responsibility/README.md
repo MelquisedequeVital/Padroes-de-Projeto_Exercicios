@@ -80,3 +80,7 @@ sequenceDiagram
 | [suporte_tecnico](suporte_tecnico) | `SuporteTecnicoHandler` | `SuporteHardware`, `SuporteRede`, `SuporteSoftware`, `SuporteTI` |
 
 > O exercício [processamento_transacoes_pagamento](../Strategy/processamento_transacoes_pagamento), na pasta **Strategy**, também usa uma cadeia (`TransacaoHandler`: `ValidacaoDadosTransacao` → `AutenticacaoUsuario` → `ProcessamentoPagamento` → `EnvioRecibo`).
+
+## Referência
+
+[Chain of Responsibility, Refactoring Guru](https://refactoring.guru/pt-br/design-patterns/chain-of-responsibility)

@@ -76,3 +76,7 @@ classDiagram
 | [processamento_transacao_factory](processamento_transacao_factory) | `Transacao` | `criarFormaPagamento()` | `TransacaoBoleto`, `TransacaoPix`, `TransacaoCredito` | `Pagamento` | `Boleto`, `Pix`, `CartaoDeCredito` |
 
 Esse exercício também usa o **Template Method**: `Transacao.processar()` define a ordem validação → autenticação → pagamento → recibo. Veja a pasta [Template_Method](../Template_Method).
+
+## Referência
+
+[Factory Method, Refactoring Guru](https://refactoring.guru/pt-br/design-patterns/factory-method)

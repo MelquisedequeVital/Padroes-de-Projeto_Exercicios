@@ -70,3 +70,7 @@ classDiagram
 Esse exercício também usa o **Chain of Responsibility** (pacote `transacao_chain`). Um dos elos da cadeia, `ProcessamentoPagamento`, recebe a estratégia de pagamento no construtor.
 
 > O exercício [refactoring_example_locadora](../Simple_Factory/refactoring_example_locadora), na pasta **Simple Factory**, tem uma ideia parecida: o cálculo do valor da locação varia conforme a `Classificacao` (`Basica`, `Familia`, `Luxo`) do automóvel.
+
+## Referência
+
+[Strategy, Refactoring Guru](https://refactoring.guru/pt-br/design-patterns/strategy)

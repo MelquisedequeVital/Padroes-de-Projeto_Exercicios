@@ -75,3 +75,7 @@ c.operacao(); // B -> A -> componente original
 | [text_decorator](text_decorator) | `ElementoVisual` | `VisualizadorTexto` | `DecoradorBase` | `Borda`, `ScrollBar` (Swing) |
 
 > O `frete_decorator` também tem o diagrama de classes do exercício em [diagrama de classes/decorator.svg](frete_decorator/diagrama%20de%20classes/decorator.svg).
+
+## Referência
+
+[Decorator, Refactoring Guru](https://refactoring.guru/pt-br/design-patterns/decorator)

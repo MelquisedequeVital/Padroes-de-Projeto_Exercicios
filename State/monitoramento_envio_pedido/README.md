@@ -1,18 +1,127 @@
-## Getting Started
+# Monitoramento do envio de pedidos
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+**Padrão:** State (comportamental)
 
-## Folder Structure
+## Problema
 
-The workspace contains two folders by default, where:
+Um pedido passa por várias etapas até chegar ao cliente: preparação, transporte, recebimento e finalização. O que cada ação faz depende da etapa atual: a transportadora só pode avançar o pedido em certas etapas, e o cliente só pode confirmar o recebimento quando o pedido chegou. Controlar isso com `if`/`switch` sobre um campo de status espalharia as regras pelo código.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Solução
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+Cada etapa é uma subclasse de `EstadoPedido`. O `Pedido` (contexto) guarda o estado atual e **delega** a ele as ações `acompanharPedido()`, `avançarEstado()` e `confirmarPedido()`. Os próprios estados decidem a transição chamando `mudarEstado(...)`.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+- `Preparacao` → ao avançar, vai para `TransportadoraEstado`.
+- `TransportadoraEstado` → ao avançar, vai para `Recebido`.
+- `Recebido` → não avança sozinho; espera a confirmação do cliente. Se o cliente confirmar, vai para `Finalizado`; se não, volta para `Preparacao`.
+- `Finalizado` → não avança mais.
 
-## Dependency Management
+Por padrão, `confirmarPedido()` na classe base avisa que a ação não é possível; só `Recebido` a sobrescreve.
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+`Cliente` e `Transportadora` são os clientes do padrão: cada um só chama métodos do `Pedido`.
+
+## Diagrama de classes
+
+```mermaid
+classDiagram
+    class Main {
+        +main(args : String[]) void$
+    }
+    class Cliente {
+        -nome : String
+        -pedido : Pedido
+        +confirmarPedido(confirmacao : boolean) void
+        +acompanharPedido() void
+        +setPedido(pedido : Pedido) void
+    }
+    class Transportadora {
+        -nome : String
+        -pedido : Pedido
+        +setPedido(pedido : Pedido) void
+        +avançarEstadoPedido() void
+    }
+    class Pedido {
+        -preco : double
+        -estado : EstadoPedido
+        +Pedido(preco : double)
+        +setEstado(estado : EstadoPedido) void
+        +confirmarPedido(confirmacao : boolean) void
+        +avançarEstado() void
+        +acompanharPedido() void
+    }
+    class EstadoPedido {
+        <<abstract>>
+        #mudarEstado(estado : EstadoPedido, pedido : Pedido) void
+        +acompanharPedido() void*
+        +confirmarPedido(confirmacao : boolean, pedido : Pedido) void
+        +avançarEstado(pedido : Pedido) void*
+    }
+    class Preparacao
+    class TransportadoraEstado
+    class Recebido {
+        +confirmarPedido(confirmacao : boolean, pedido : Pedido) void
+    }
+    class Finalizado
+
+    Main ..> Pedido : cria
+    Main ..> Cliente : cria
+    Main ..> Transportadora : cria
+    Cliente --> Pedido
+    Transportadora --> Pedido
+    Pedido o--> EstadoPedido : estado atual
+    EstadoPedido <|-- Preparacao
+    EstadoPedido <|-- TransportadoraEstado
+    EstadoPedido <|-- Recebido
+    EstadoPedido <|-- Finalizado
+    EstadoPedido ..> Pedido : setEstado(...)
+```
+
+`Preparacao`, `TransportadoraEstado` e `Finalizado` implementam `acompanharPedido()` e `avançarEstado()`; os métodos foram omitidos nessas classes para o diagrama ficar mais limpo.
+
+## Diagrama de estados
+
+```mermaid
+stateDiagram-v2
+    [*] --> Preparacao
+    Preparacao --> TransportadoraEstado : avançarEstado()
+    TransportadoraEstado --> Recebido : avançarEstado()
+    Recebido --> Finalizado : confirmarPedido(true)
+    Recebido --> Preparacao : confirmarPedido(false)
+    Finalizado --> [*]
+```
+
+## Participantes
+
+| Papel | Classe |
+|---|---|
+| Context | `Pedido` |
+| State | `EstadoPedido` |
+| ConcreteState | `Preparacao`, `TransportadoraEstado`, `Recebido`, `Finalizado` |
+| Client | `Cliente`, `Transportadora` (e `Main`, que monta o cenário) |
+
+## Saída esperada
+
+```text
+Pedido em estado de preparação
+Pedido pego pela transportadora
+Pedido recebido a espera de confirmação
+Pedido confirmado
+Pedido finalizado com sucesso
+```
+
+## Organização das pastas
+
+```text
+src/atividade/
+├── Main.java
+├── Cliente.java
+├── Pedido.java
+├── Transportadora.java
+└── estados/
+    ├── EstadoPedido.java
+    ├── Preparacao.java
+    ├── TransportadoraEstado.java
+    ├── Recebido.java
+    └── Finalizado.java
+```
+
+Explicação geral do padrão: [../README.md](../README.md).
